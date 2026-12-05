@@ -1,0 +1,22 @@
+PS> $run = Invoke-RestMethod 'https://api.github.com/repos/restauwoi/xrwvm-fullstack_developer_capstone/actions/runs/47514765903' -Headers $githubHeaders
+PS> $run | Select-Object name,head_sha,status,conclusion,html_url | Format-List
+name       : Cars Dealership CI
+head_sha   : 04ef1f7888a9af5217edce83a12ee83cdea32905
+status     : completed
+conclusion : success
+html_url   : https://github.com/restauwoi/xrwvm-fullstack_developer_capstone/actions/runs/47514765903
+
+PS> $jobs = Invoke-RestMethod 'https://api.github.com/repos/restauwoi/xrwvm-fullstack_developer_capstone/actions/runs/47514765903/jobs' -Headers $githubHeaders
+PS> $jobs.jobs[0].steps | Select-Object number,name,status,conclusion | Format-Table -AutoSize
+
+number name                                                   status    conclusion
+------ ----                                                   ------    ----------
+     1 Set up job                                             completed success
+     2 Check out the project                                  completed success
+     3 Build and start Django, React, Node, MongoDB and Flask completed success
+     4 Check Django and migrations                            completed success
+     5 Verify the API through Django                          completed success
+     6 Capture service logs                                   completed skipped
+     7 Stop containers                                        completed success
+    14 Post Check out the project                             completed success
+    15 Complete job                                           completed success

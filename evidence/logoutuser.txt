@@ -1,0 +1,8 @@
+$ CSRF_TOKEN=$(awk '$6=="csrftoken" { print $7 }' dealers.cookies)
+$ curl -sS -b dealers.cookies -c dealers.cookies -H "X-CSRFToken: ${CSRF_TOKEN}" -H 'Content-Type: application/json' --data '{}' http://127.0.0.1:8122/djangoapp/logout -w '\nHTTP %{http_code}\n'
+{"userName": "demo-driver", "status": "Logged out"}
+HTTP 200
+
+$ curl -sS -b dealers.cookies http://127.0.0.1:8122/djangoapp/session -w '\nHTTP %{http_code}\n'
+{"userName": null}
+HTTP 200

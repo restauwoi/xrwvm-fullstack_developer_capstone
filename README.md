@@ -22,3 +22,9 @@ From the repository root, create a Python 3.11+ virtual environment and install 
 Set `MONGO_URL` on the Node service to use MongoDB. The local demonstration can also store new reviews in an ignored JSON file. Django reads `BACKEND_URL` and `SENTIMENT_URL` to locate the services. Set `DJANGO_SECRET_KEY`, `DJANGO_ALLOWED_HOSTS` and `DJANGO_TRUSTED_ORIGINS` for a hosted instance.
 
 The About and Contact photo assets were generated for this project. Team profiles and contact details are fictional.
+
+## Bukti pengumpulan
+
+- README.md: <https://github.com/restauwoi/xrwvm-fullstack_developer_capstone/blob/main/README.md>
+- Dokumen jawaban: <https://github.com/restauwoi/xrwvm-fullstack_developer_capstone/blob/main/JAWABAN.md>
+- Demo HTTPS sementara: <https://feeling-sri-eligible-joke.trycloudflare.com/>

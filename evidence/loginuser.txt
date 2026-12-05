@@ -1,0 +1,7 @@
+# This is a local-only demonstration account.
+$ curl -sS -c dealers.cookies http://127.0.0.1:8122/djangoapp/session
+{"userName": null}
+$ CSRF_TOKEN=$(awk '$6=="csrftoken" { print $7 }' dealers.cookies)
+$ curl -sS -b dealers.cookies -c dealers.cookies -H "X-CSRFToken: ${CSRF_TOKEN}" -H 'Content-Type: application/json' --data '{"userName":"demo-driver","password":"Demo-only-driver-6417"}' http://127.0.0.1:8122/djangoapp/login -w '\nHTTP %{http_code}\n'
+{"userName": "demo-driver", "status": "Authenticated"}
+HTTP 200
