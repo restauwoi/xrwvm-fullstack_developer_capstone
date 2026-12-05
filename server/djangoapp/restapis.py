@@ -1,22 +1,18 @@
-# Uncomment the imports below before you add the function code
-# import requests
+﻿"""HTTP client for the dealership and sentiment services."""
+
 import os
-from dotenv import load_dotenv
 
-load_dotenv()
+import requests
 
-backend_url = os.getenv(
-    'backend_url', default="http://localhost:3030")
-sentiment_analyzer_url = os.getenv(
-    'sentiment_analyzer_url',
-    default="http://localhost:5050/")
+BACKEND_URL = os.environ.get("BACKEND_URL", "http://127.0.0.1:3030")
+SENTIMENT_URL = os.environ.get("SENTIMENT_URL", "http://127.0.0.1:5050")
 
-# def get_request(endpoint, **kwargs):
-# Add code for get requests to back end
 
-# def analyze_review_sentiments(text):
-# request_url = sentiment_analyzer_url+"analyze/"+text
-# Add code for retrieving sentiments
-
-# def post_review(data_dict):
-# Add code for posting review
+def service_request(base, endpoint, *, data=None, params=None):
+    url = f"{base.rstrip('/')}/{endpoint}"
+    if data is None:
+        response = requests.get(url, params=params, timeout=8)
+    else:
+        response = requests.post(url, json=data, timeout=8)
+    response.raise_for_status()
+    return response.json()

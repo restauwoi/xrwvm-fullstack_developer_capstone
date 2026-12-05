@@ -1,0 +1,43 @@
+name: Cars Dealership CI
+
+on:
+  push:
+    branches: [main]
+    paths-ignore: ['evidence/**', 'README.md', 'JAWABAN.md']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  integration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: Check out the project
+        uses: actions/checkout@v4
+      - name: Build and start Django, React, Node, MongoDB and Flask
+        run: docker compose up --build --wait --wait-timeout 150
+      - name: Check Django and migrations
+        run: |
+          docker compose exec -T web python manage.py check
+          docker compose exec -T web python manage.py makemigrations --check --dry-run
+      - name: Verify the API through Django
+        run: |
+          set -euo pipefail
+          base=http://127.0.0.1:8000
+          curl -fsS "$base/" | grep 'Cars Dealership'
+          curl -fsS "$base/about" | grep 'About Us'
+          curl -fsS "$base/contact" | grep 'Contact Us'
+          curl -fsS "$base/djangoapp/get_dealers" | jq -e '.dealers | length > 0'
+          curl -fsS "$base/djangoapp/get_dealers/Kansas" | jq -e '.dealers | length > 0 and all(.[].state; . == "Kansas")'
+          curl -fsS "$base/djangoapp/get_dealer_details/1" | jq -e '.dealer.id == 1'
+          curl -fsS "$base/djangoapp/get_dealer_reviews/15" | jq -e '.reviews | length > 0'
+          curl -fsS "$base/djangoapp/get_cars" | jq -e '.carMakes | any(.models | length > 0)'
+          curl -fsSG --data-urlencode 'text=Fantastic services' "$base/djangoapp/analyzereview" | jq -e '.sentiment == "positive"'
+      - name: Capture service logs
+        if: failure()
+        run: docker compose logs --no-color
+      - name: Stop containers
+        if: always()
+        run: docker compose down --volumes

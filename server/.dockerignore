@@ -1,0 +1,7 @@
+node_modules
+**/node_modules
+**/__pycache__
+frontend/dist
+staticfiles
+db.sqlite3*
+database/data/local-reviews.json*

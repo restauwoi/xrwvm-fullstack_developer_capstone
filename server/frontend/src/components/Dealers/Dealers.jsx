@@ -1,96 +1,53 @@
-import React, { useState, useEffect } from 'react';
-import "./Dealers.css";
-import "../assets/style.css";
-import Header from '../Header/Header';
-import review_icon from "../assets/reviewicon.png"
+﻿import React from 'react';
+import { Link, useSearchParams } from 'react-router-dom';
+import { useResource } from '../../api.js';
 
-const Dealers = () => {
-  const [dealersList, setDealersList] = useState([]);
-  // let [state, setState] = useState("")
-  let [states, setStates] = useState([])
+export default function Dealers({ username }) {
+  const [params, setParams] = useSearchParams();
+  const filter = params.get('state') ?? '';
+  const { data, error } = useResource('get_dealers');
+  const dealers = data?.dealers ?? [];
+  const states = [...new Set(dealers.map((dealer) => dealer.state))].sort();
+  const results = filter ? dealers.filter((dealer) => dealer.state === filter) : dealers;
 
-  // let root_url = window.location.origin
-  let dealer_url ="/djangoapp/get_dealers";
-  
-  let dealer_url_by_state = "/djangoapp/get_dealers/";
- 
-  const filterDealers = async (state) => {
-    dealer_url_by_state = dealer_url_by_state+state;
-    const res = await fetch(dealer_url_by_state, {
-      method: "GET"
-    });
-    const retobj = await res.json();
-    if(retobj.status === 200) {
-      let state_dealers = Array.from(retobj.dealers)
-      setDealersList(state_dealers)
-    }
-  }
-
-  const get_dealers = async ()=>{
-    const res = await fetch(dealer_url, {
-      method: "GET"
-    });
-    const retobj = await res.json();
-    if(retobj.status === 200) {
-      let all_dealers = Array.from(retobj.dealers)
-      let states = [];
-      all_dealers.forEach((dealer)=>{
-        states.push(dealer.state)
-      });
-
-      setStates(Array.from(new Set(states)))
-      setDealersList(all_dealers)
-    }
-  }
-  useEffect(() => {
-    get_dealers();
-  },[]);  
-
-
-let isLoggedIn = sessionStorage.getItem("username") != null ? true : false;
-return(
-  <div>
-      <Header/>
-
-     <table className='table'>
-      <tr>
-      <th>ID</th>
-      <th>Dealer Name</th>
-      <th>City</th>
-      <th>Address</th>
-      <th>Zip</th>
-      <th>
-      <select name="state" id="state" onChange={(e) => filterDealers(e.target.value)}>
-      <option value="" selected disabled hidden>State</option>
-      <option value="All">All States</option>
-      {states.map(state => (
-          <option value={state}>{state}</option>
-      ))}
-      </select>        
-
-      </th>
-      {isLoggedIn ? (
-          <th>Review Dealer</th>
-         ):<></>
-      }
-      </tr>
-     {dealersList.map(dealer => (
-        <tr>
-          <td>{dealer['id']}</td>
-          <td><a href={'/dealer/'+dealer['id']}>{dealer['full_name']}</a></td>
-          <td>{dealer['city']}</td>
-          <td>{dealer['address']}</td>
-          <td>{dealer['zip']}</td>
-          <td>{dealer['state']}</td>
-          {isLoggedIn ? (
-            <td><a href={`/postreview/${dealer['id']}`}><img src={review_icon} className="review_icon" alt="Post Review"/></a></td>
-           ):<></>
-          }
-        </tr>
-      ))}
-     </table>;
-  </div>
-)
+  return (
+    <>
+      <section className="showroom-hero">
+        <div>
+          <h1>Find your dealership</h1>
+          <p>Explore our locations across the United States and read reviews from local drivers.</p>
+        </div>
+        <img src="/static/site/showroom.webp" alt="Cars parked outside a glass dealership showroom" />
+      </section>
+      <section aria-labelledby="locations-title">
+        <div className="listing-head">
+          <h2 id="locations-title">Dealer locations</h2>
+          <label htmlFor="state">Filter by State
+            <select id="state" value={filter} onChange={(event) => {
+              setParams(event.target.value ? { state: event.target.value } : {});
+            }}>
+              <option value="">All states</option>
+              {states.map((state) => <option key={state}>{state}</option>)}
+            </select>
+          </label>
+        </div>
+        {error && <p role="alert" className="error">{error}</p>}
+        {!error && !data && <p role="status">Loading dealers…</p>}
+        {data && <p role="status" className="muted">{results.length} dealerships{filter && ' in ' + filter}</p>}
+        <ul className="dealer-list">
+          {results.map((dealer) => (
+            <li key={dealer.id} className="dealer-row">
+              <div><h3><Link to={'/dealer/' + dealer.id}>{dealer.full_name}</Link></h3>
+                <p>{dealer.address}, {dealer.city}, {dealer.st} {dealer.zip}</p>
+              </div>
+              <div className="row-actions">
+                <Link to={'/dealer/' + dealer.id}>View details</Link>
+                {username && <Link className="button small" to={'/dealer/' + dealer.id + '/review'}>Review Dealer</Link>}
+              </div>
+            </li>
+          ))}
+        </ul>
+      </section>
+    </>
+  );
 }
-
-export default Dealers

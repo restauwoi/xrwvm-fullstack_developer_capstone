@@ -1,17 +1,10 @@
 {
-  "name": "database",
+  "name": "cars-dealership-api",
   "version": "1.0.0",
-  "description": "",
-  "main": "app.js",
-  "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
-  },
-  "author": "",
-  "license": "ISC",
+  "private": true,
+  "scripts": { "start": "node app.js" },
   "dependencies": {
-    "cors": "^2.8.5",    
-    "express": "^4.18.2",
-    "mongodb": "^6.3.0",
-    "mongoose": "^8.0.1"
+    "express": "^5.1.0",
+    "mongodb": "^6.21.0"
   }
 }

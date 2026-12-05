@@ -1,16 +1,10 @@
-FROM node:18.12.1-bullseye-slim
-
-RUN npm install -g npm@9.1.3
-
-ADD package.json .
-ADD app.js .
-ADD review.js .
-ADD dealership.js .
-ADD data/dealerships.json .
-ADD data/reviews.json .
-COPY . .
-RUN npm install
-
+FROM node:22-bookworm-slim
+WORKDIR /app
+COPY package*.json ./
+RUN npm ci --omit=dev
+COPY app.js ./
+COPY data/car_records.json data/dealerships.json data/reviews.json ./data/
+ENV HOST=0.0.0.0
 EXPOSE 3030
-
-CMD [ "node", "app.js" ]
+USER node
+CMD ["node", "app.js"]

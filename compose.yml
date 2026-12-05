@@ -1,0 +1,53 @@
+services:
+  mongo:
+    image: mongo:8.0
+    volumes:
+      - mongo-data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 3s
+      timeout: 5s
+      retries: 20
+  dealer:
+    build: ./server/database
+    environment:
+      MONGO_URL: mongodb://mongo:27017
+    depends_on:
+      mongo:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3030/').then(r => { if (!r.ok) process.exit(1) }).catch(() => process.exit(1))"]
+      interval: 3s
+      timeout: 5s
+      retries: 20
+  sentiment:
+    build: ./server/djangoapp/microservices
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:5050/')"]
+      interval: 3s
+      timeout: 5s
+      retries: 20
+  web:
+    build: ./server
+    environment:
+      BACKEND_URL: http://dealer:3030
+      SENTIMENT_URL: http://sentiment:5050
+      DJANGO_DATABASE: /data/db.sqlite3
+      DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY:-}
+    volumes:
+      - django-data:/data
+    ports:
+      - "127.0.0.1:8000:8000"
+    depends_on:
+      dealer:
+        condition: service_healthy
+      sentiment:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/')"]
+      interval: 3s
+      timeout: 5s
+      retries: 20
+volumes:
+  mongo-data:
+  django-data:

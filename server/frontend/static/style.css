@@ -1,126 +1,46 @@
-img{
-  width: 60%;
-  align-self: center;
-}
-
-.card{
-  border: rgb(103, 102, 105) 3px solid;
-  display: flex;  
-  flex-direction: column;
-  margin-left:5%;
-  margin-right:5%;
-  margin-top: 1%;
-  margin-bottom: 1%;
-}
-
-.row{
-  display: flex;  
-  flex: 1;
-  flex-direction: row;
-  margin: auto;
-  margin-top: 1%;
-  justify-content: center;
-  padding:20px;
-}
-
-.container{
-  justify-content: center;
-}
-.details{
-  font-size: 20px;
-  color: rgb(97, 64, 128);
-  padding:20px;
-}
-
-.title{
-  font-size: 20px;
-  background-color: rgb(97, 64, 128);
-  color: white;
-  text-align: center;
-  margin:20px;
-  padding:5px;
-}
-
-.homepage_links{
-  color:  rgb(97, 64, 128);
-  padding: 25%;
-  font-size: larger;
-  }
-
-.loginlink{
-  display: flex;
-  flex-direction: row;
-  justify-content: flex-end;
-}
-
-.banner{
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  flex:1
-}
-
-.form_panel {
-  padding:2%;
-  display: flex;
-  flex-direction: column;
-  border-radius: 50px;
-  text-align:center;
-  box-shadow: 2px 2px 2px 3px #999;
-  margin: auto;
-  min-width: 350px;
-  width: 80%;
-  margin-top:3%;
-  background-color: black;
-}
-
-.navitems{
-  display: flex;
-  flex-direction: row;
-  padding: 20px;
-  flex: 1;
-  justify-content: flex-start;
-  justify-self: center;
-}
-
-.nav_item{
-  margin-left:15px;
-  font-size: 20px;
-  color: black;
-  align-self: center;
-}
-
-.username{
-  font: 30px sans-serif;
-  color:black;
-  justify-content: 'flex-end';
-  align-self:flex-end;
-  vertical-align: middle;
-}
-
-.input_panel {
-  display: flex;
-  flex-direction: row;
-  padding: 20px;
-  flex: 1;
-  justify-content:flex-end;
-  align-items: flex-end;
-  vertical-align: middle;
-}
-
-.small_header{
-  font: 30px sans-serif;
-  color:black;
-  margin: .5cm;
-}
-
-.img_icon {
-  align-self: center;
-    width:40px;
-    background-color:#0C9;
-    color:#FFF;
-    border-radius:50px;
-    text-align:center;
-    box-shadow: 2px 2px 3px #999;  
-}
+﻿:root{color-scheme:light;--ink:#142631;--navy:#18313d;--blue:#174f69;--paper:#f4f6f5;--rule:#cdd9db;--muted:#435c65;--warm:#f3c18b;font:1rem/1.5 "Segoe UI",system-ui,sans-serif;color:var(--ink);background:var(--paper)}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0} a{color:var(--blue);text-underline-offset:.18em}
+h1,h2,h3,p{margin:0} h1,h2,h3{line-height:1.15}
+h1{font-size:clamp(2rem,1.45rem + 2.6vw,3.65rem);letter-spacing:-.045em}
+h2{font-size:clamp(1.35rem,1.15rem + .8vw,1.9rem)}
+h3{font-size:1.15rem}
+p{margin-block-start:.55rem} img{display:block;max-width:100%}
+:focus-visible{outline:3px solid #b35b11;outline-offset:3px}
+.shell{width:min(100% - 2.4rem,75rem);margin-inline:auto}
+.site-header{background:var(--navy);color:white}
+.navigation,.nav-links,.account,.row-actions{display:flex;align-items:center;flex-wrap:wrap;gap:.65rem 1.15rem}
+.navigation{justify-content:space-between;min-height:4.25rem;padding-block:.65rem}
+.navigation a{color:inherit;text-decoration:none} .navigation a:hover,.navigation a[aria-current]{text-decoration:underline;color:var(--warm)}
+.brand{font-size:1.23rem;font-weight:750;white-space:nowrap}
+.main{padding-block:2rem 4rem}
+.showroom-hero{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:1.5rem;background:var(--navy);color:white;border-radius:.85rem;overflow:hidden;margin-bottom:1.6rem}
+.showroom-hero>div{padding:clamp(1.4rem,4vw,3.3rem)}
+.showroom-hero p{color:#e3ecee;max-width:39ch}
+.showroom-hero img{width:100%;height:100%;max-height:16rem;min-height:13rem;object-fit:cover}
+.listing-head{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+.dealer-list{list-style:none;margin:.8rem 0;padding:0;border:1px solid var(--rule);border-radius:.65rem;background:white}
+.dealer-row{display:flex;justify-content:space-between;align-items:center;gap:.7rem 1.25rem;flex-wrap:wrap;padding:.95rem 1.15rem}
+.dealer-row+li{border-top:1px solid var(--rule)} .dealer-row p,.muted{color:var(--muted)}
+.dealer-row p{margin-top:.2rem} .dealer-row h3 a{text-decoration:none} .dealer-row h3 a:hover{text-decoration:underline}
+.button{display:inline-flex;justify-content:center;align-items:center;min-height:2.65rem;padding:.5rem .95rem;background:var(--blue);color:white;border:1px solid transparent;border-radius:.35rem;font:inherit;font-weight:650;text-decoration:none;cursor:pointer;white-space:nowrap}
+.button:hover{background:#103d50} .ghost{background:transparent;border-color:#a5b9c0} .small{min-height:2.3rem;font-size:.92rem}
+.button:disabled{opacity:.65;cursor:wait}
+input,textarea,select{padding:.55rem .65rem;min-height:2.65rem;border:1px solid #748b93;border-radius:.35rem;background:white;color:var(--ink);font:inherit}
+.listing-head label{display:flex;align-items:center;flex-wrap:wrap;gap:.55rem;font-weight:600}
+.panel{background:white;border:1px solid var(--rule);border-radius:.65rem;padding:1.1rem}
+.form-page{max-width:42rem;margin-inline:auto} .form-page h1{margin-block:.5rem .9rem}
+.form{display:grid;gap:.75rem;margin-top:.9rem}
+.form label{display:grid;gap:.3rem;font-weight:600}
+.form input:not([type=checkbox]),.form textarea,.form select{width:100%}
+.form label.check{display:flex;align-items:center;gap:.6rem}
+.check input{width:1.15rem;height:1.15rem;min-height:0;accent-color:var(--blue)}
+.form .button{justify-self:start}
+.error{color:#971c33} .review-list{display:grid;gap:.8rem;margin-top:.7rem}
+.dealer-heading{margin:1rem 0 1.5rem;padding-bottom:1.2rem;border-bottom:1px solid var(--rule)}
+.dealer-heading h1{font-size:clamp(1.85rem,1.25rem + 2vw,2.9rem)}
+.sentiment{background:#e7f0ee;color:#255246;text-transform:capitalize;padding:.2rem .5rem;border-radius:.35rem}
+.static-photo{width:100%;max-height:28rem;object-fit:cover;border-radius:.65rem;margin-block:1.3rem}
+.staff-grid,.contact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:1rem}
+.contact-grid{grid-template-columns:1fr 1fr} address{font-style:normal}
+@media(max-width:44rem){.showroom-hero,.staff-grid,.contact-grid{grid-template-columns:1fr}.navigation{justify-content:flex-start}.navigation .account{margin-inline-start:auto}.main{padding-top:1.35rem}}
