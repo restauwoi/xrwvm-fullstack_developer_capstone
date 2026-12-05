@@ -1,4 +1,4 @@
-﻿import json
+import json
 from datetime import date
 from urllib.parse import quote
 
@@ -80,7 +80,7 @@ def registration(request):
     )
     try:
         validate_email(user.email)
-        user.full_clean()
+        user.full_clean(exclude=["password"])
         validate_password(data["password"], user)
     except ValidationError as exc:
         return error(" ".join(exc.messages), 400)
